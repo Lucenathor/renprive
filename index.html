@@ -295,6 +295,14 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.5); }
+        }
+        .kpi-card { transition: all .4s ease; }
+        .kpi-card:hover { transform: translateY(-3px); border-color: var(--gold) !important; }
+        .waterfall-step { opacity: 0; transform: translateX(-20px); transition: all .5s ease; }
+        .waterfall-step.visible { opacity: 1; transform: translateX(0); }
         .quiz-card {
             background: var(--navy);
             border: 1px solid var(--border-light);
@@ -753,6 +761,118 @@
 </div>
 </section>
 
+<!-- EJEMPLO OPERACIÓN REAL -->
+<section class="section" style="padding:72px 0;border-bottom:none;">
+<div class="container">
+    <div class="section-num reveal">09 &mdash; EJEMPLO DE OPERACI&Oacute;N REAL</div>
+    <h2 class="section-title reveal">As&iacute; Se Ve Una Operaci&oacute;n Para El Inversor</h2>
+    <p class="section-desc reveal">Esto es lo que ver&iacute;a un inversor al entrar en la plataforma. Claridad total. Sin letra peque&ntilde;a. Sin dudas.</p>
+
+    <!-- Deal Header -->
+    <div class="reveal" style="background:linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);border:1px solid var(--gold);border-radius:14px;padding:40px;margin:28px 0;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;right:0;background:var(--gold);color:var(--navy-deep);font-size:9px;font-weight:800;padding:8px 20px;border-radius:0 14px 0 14px;letter-spacing:2px;text-transform:uppercase;">OPERACI&Oacute;N ACTIVA</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div style="width:10px;height:10px;background:var(--green);border-radius:50%;animation:pulse-dot 2s infinite;"></div>
+            <span style="font-size:11px;color:var(--green);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Abierta a inversores</span>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);color:var(--white);font-weight:700;margin-bottom:8px;">7 Pisos en Guardamar del Segura</h3>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:24px;">CL San Emigdio 27 &middot; 03140 Alicante &middot; 85 m&sup2; cada piso &middot; A&ntilde;o 2009 &middot; Residencial</p>
+
+        <!-- KPI Cards animadas -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px;">
+            <div class="kpi-card reveal" style="background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:22px;text-align:center;">
+                <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Compra del Cr&eacute;dito</div>
+                <div class="counter" data-target="630000" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--white);">630.000&euro;</div>
+            </div>
+            <div class="kpi-card reveal" style="background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:22px;text-align:center;">
+                <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Valor de Mercado</div>
+                <div class="counter" data-target="980000" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold);">980.000&euro;</div>
+            </div>
+            <div class="kpi-card reveal" style="background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;padding:22px;text-align:center;">
+                <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Beneficio Potencial</div>
+                <div class="counter" data-target="350000" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--green);">350.000&euro;</div>
+            </div>
+            <div class="kpi-card reveal" style="background:rgba(0,0,0,.25);border:1px solid var(--gold);border-radius:10px;padding:22px;text-align:center;">
+                <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">ROI Estimado</div>
+                <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:800;color:var(--gold);">55,5%</div>
+            </div>
+        </div>
+
+        <!-- Waterfall visual -->
+        <div class="reveal" style="margin-top:20px;">
+            <h4 style="font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;font-weight:700;">Flujo de la Operaci&oacute;n</h4>
+            <div style="display:flex;flex-direction:column;gap:0;">
+                <div class="waterfall-step" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-light);">
+                    <div style="width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-muted);border:1px solid var(--gold);font-size:14px;font-weight:800;color:var(--gold);">1</div>
+                    <div style="flex:1;"><strong style="color:var(--white);font-size:14px;">Compra del cr&eacute;dito bancario</strong><br><span style="font-size:12px;color:var(--muted);">Se adquiere la deuda a la entidad financiera por 630.000&euro;</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);">630.000&euro;</div>
+                </div>
+                <div class="waterfall-step" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-light);">
+                    <div style="width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-muted);border:1px solid var(--gold);font-size:14px;font-weight:800;color:var(--gold);">2</div>
+                    <div style="flex:1;"><strong style="color:var(--white);font-size:14px;">Subasta judicial</strong><br><span style="font-size:12px;color:var(--muted);">Se ejecuta la garant&iacute;a hipotecaria. Recorrido en subasta: 308.600&euro;</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--orange);">Subasta</div>
+                </div>
+                <div class="waterfall-step" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-light);">
+                    <div style="width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-muted);border:1px solid var(--gold);font-size:14px;font-weight:800;color:var(--gold);">3</div>
+                    <div style="flex:1;"><strong style="color:var(--white);font-size:14px;">Adjudicaci&oacute;n de los 7 pisos</strong><br><span style="font-size:12px;color:var(--muted);">85 m&sup2; cada uno, residencial, a&ntilde;o 2009. Valor unitario: 140.000&euro;</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);">7 &times; 140K</div>
+                </div>
+                <div class="waterfall-step" style="display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-light);">
+                    <div style="width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--gold-muted);border:1px solid var(--gold);font-size:14px;font-weight:800;color:var(--gold);">4</div>
+                    <div style="flex:1;"><strong style="color:var(--white);font-size:14px;">Venta en mercado</strong><br><span style="font-size:12px;color:var(--muted);">Liquidaci&oacute;n progresiva a precio de mercado. Total: 980.000&euro;</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--green);">980.000&euro;</div>
+                </div>
+                <div class="waterfall-step" style="display:flex;align-items:center;gap:16px;padding:14px 0;">
+                    <div style="width:40px;height:40px;min-width:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--green);font-size:14px;font-weight:800;color:var(--navy-deep);">&#10003;</div>
+                    <div style="flex:1;"><strong style="color:var(--green);font-size:14px;">Beneficio neto para inversores</strong><br><span style="font-size:12px;color:var(--muted);">Despu&eacute;s de costes legales, notariales y gesti&oacute;n</span></div>
+                    <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--green);">+350.000&euro;</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de progreso ROI -->
+        <div class="reveal" style="margin-top:32px;background:rgba(0,0,0,.3);border-radius:10px;padding:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Retorno sobre inversi&oacute;n</span>
+                <span style="font-size:14px;color:var(--gold);font-weight:700;">55,5%</span>
+            </div>
+            <div style="width:100%;height:8px;background:var(--navy-light);border-radius:4px;overflow:hidden;">
+                <div class="roi-bar" style="width:0%;height:100%;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:4px;transition:width 2s ease;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;">
+                <span style="font-size:10px;color:var(--muted);">0%</span>
+                <span style="font-size:10px;color:var(--muted);">Urbanitae: 13%</span>
+                <span style="font-size:10px;color:var(--gold);font-weight:600;">Rentprive: 55,5%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Garant&iacute;as -->
+    <div class="reveal" style="margin-top:24px;">
+        <div class="grid">
+            <div class="card" style="border-color:var(--gold);">
+                <div class="card-title" style="display:flex;align-items:center;gap:8px;"><span style="font-size:18px;">&#128274;</span> Garant&iacute;a Hipotecaria</div>
+                <p>La operaci&oacute;n est&aacute; respaldada por activos inmobiliarios reales. Si algo falla, los pisos son tuyos.</p>
+            </div>
+            <div class="card" style="border-color:var(--gold);">
+                <div class="card-title" style="display:flex;align-items:center;gap:8px;"><span style="font-size:18px;">&#9878;</span> Proceso Judicial</div>
+                <p>Todo supervisado por un juez. Transparencia total. Documentaci&oacute;n p&uacute;blica verificable en cualquier momento.</p>
+            </div>
+            <div class="card" style="border-color:var(--gold);">
+                <div class="card-title" style="display:flex;align-items:center;gap:8px;"><span style="font-size:18px;">&#128200;</span> Comparativa Real</div>
+                <p>Urbanitae: 13% anual. Dep&oacute;sito bancario: 3%. <strong style="color:var(--gold);">Rentprive: 35-55% por operaci&oacute;n.</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nota para el cliente -->
+    <div class="insight reveal" style="margin-top:28px;">
+        <div class="insight-label">Para Nacho y Jos&eacute; Antonio</div>
+        <p>Esto es lo que ver&iacute;an los inversores al entrar en vuestra plataforma. Cada operaci&oacute;n con sus n&uacute;meros, su flujo visual, su barra de ROI comparada. Sin PDFs. Sin Excel. Claridad absoluta que genera confianza y cierra.</p>
+    </div>
+</div>
+</section>
+
 <!-- CTA -->
 <section class="cta-section">
 <div class="container reveal">
@@ -777,7 +897,21 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-document.querySelectorAll('.reveal, .funnel-step').forEach(el => observer.observe(el));
+document.querySelectorAll('.reveal, .funnel-step, .waterfall-step').forEach(el => observer.observe(el));
+
+// ROI bar animation
+const roiBar = document.querySelector('.roi-bar');
+if (roiBar) {
+    const roiObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                roiBar.style.width = '55.5%';
+                roiObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    roiObserver.observe(roiBar.parentElement);
+}
 </script>
 </body>
 </html>
